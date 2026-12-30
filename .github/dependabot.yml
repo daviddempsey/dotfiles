@@ -1,0 +1,74 @@
+# Stagger weekly PRs across the fleet. Security updates run independently.
+version: 2
+updates:
+- package-ecosystem: npm
+  directories:
+  - /openclaw/skills/clawddocs
+  - /openclaw/skills/moltbook
+  schedule:
+    interval: weekly
+    day: thursday
+    time: '04:10'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 1
+  groups:
+    npm-patches:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+    npm-minor:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+    npm-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+- package-ecosystem: docker
+  directory: /ci/desktop-amd64
+  schedule:
+    interval: weekly
+    day: thursday
+    time: '04:50'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 1
+  groups:
+    docker-patches:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+    docker-minor:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+    docker-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: thursday
+    time: '05:30'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 1
+  groups:
+    github-actions-patches:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+    github-actions-minor:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+    github-actions-security:
+      applies-to: security-updates
+      patterns:
+      - '*'

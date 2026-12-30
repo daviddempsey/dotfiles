@@ -15,7 +15,7 @@ jobs:
     runs-on: dotfiles
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate shell scripts without installing dotfiles
         run: bash -n install.sh sync.sh hooks/pre-commit
       - name: Check patch whitespace
